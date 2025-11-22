@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>北京历史气候可视化分析系统</title>
+
+    <!-- 引入ECharts -->
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+
+    <!-- 引入样式 -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- 页面头部 -->
+<header class="header">
+    <div class="container">
+        <h1 class="title">🌤️ 北京历史气候可视化分析系统</h1>
+        <p class="subtitle">基于历史文献的气候事件数据可视化 (1170-1900)</p>
+    </div>
+</header>
+
+<!-- 控制面板 -->
+<section class="control-panel">
+    <div class="container">
+        <div class="filters">
+            <div class="filter-group">
+                <label for="dynasty-filter">朝代筛选：</label>
+                <select id="dynasty-filter" class="filter-select">
+                    <option value="all">全部朝代</option>
+                    <option value="金">金代</option>
+                    <option value="元">元代</option>
+                    <option value="明">明代</option>
+                    <option value="清">清代</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label for="event-type-filter">事件类型：</label>
+                <select id="event-type-filter" class="filter-select">
+                    <option value="all">全部类型</option>
+                    <option value="snow">降雪</option>
+                    <option value="rain">降雨</option>
+                    <option value="sandstorm">沙尘暴</option>
+                    <option value="cold">严寒</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label>时间范围：</label>
+                <div class="time-range">
+                    <span id="start-year">1170</span>
+                    <input type="range" id="time-slider" class="time-slider" min="1170" max="1900" step="10" value="1170">
+                    <span id="end-year">1900</span>
+                </div>
+            </div>
+
+            <button id="reset-filters" class="reset-btn">重置筛选</button>
+        </div>
+    </div>
+</section>
+
+<!-- 主要图表区域 -->
+<main class="dashboard">
+    <div class="container">
+        <!-- 第一行：时间轴图表 -->
+        <div class="chart-row full-width">
+            <div class="chart-container">
+                <div class="chart-header">
+                    <h3>📅 历史气候事件时间轴</h3>
+                    <div class="chart-legend">
+                        <div class="legend-item">
+                            <span class="legend-color snow"></span>
+                            <span>降雪</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-color rain"></span>
+                            <span>降雨</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-color sandstorm"></span>
+                            <span>沙尘暴</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-color cold"></span>
+                            <span>严寒</span>
+                        </div>
+                    </div>
+                </div>
+                <div id="timeline-chart" class="chart"></div>
+            </div>
+        </div>
+
+        <!-- 第二行：分布图和对比图 -->
+        <div class="chart-row">
+            <div class="chart-container">
+                <div class="chart-header">
+                    <h3>📊 气候事件类型分布</h3>
+                </div>
+                <div id="type-chart" class="chart"></div>
+            </div>
+
+            <div class="chart-container">
+                <div class="chart-header">
+                    <h3>🏛️ 各朝代事件数量对比</h3>
+                </div>
+                <div id="dynasty-chart" class="chart"></div>
+            </div>
+        </div>
+
+        <!-- 第三行：数据统计和详情 -->
+        <div class="chart-row">
+            <div class="chart-container">
+                <div class="chart-header">
+                    <h3>📈 数据统计概览</h3>
+                </div>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-value" id="total-events">0</div>
+                        <div class="stat-label">总事件数</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="snow-events">0</div>
+                        <div class="stat-label">降雪事件</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="rain-events">0</div>
+                        <div class="stat-label">降雨事件</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="extreme-events">0</div>
+                        <div class="stat-label">极端天气</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="chart-container">
+                <div class="chart-header">
+                    <h3>🔍 事件详情</h3>
+                </div>
+                <div id="event-details" class="event-details">
+                    <div class="no-selection">
+                        <div class="no-selection-icon">📖</div>
+                        <p>点击图表中的事件点查看详细记载</p>
+                        <small>系统包含金、元、明、清四个朝代的气候记录</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<!-- 页脚 -->
+<footer class="footer">
+    <div class="container">
+        <p>数据来源：历史文献记载 | 可视化技术：ECharts | 分析时段：1170-1900年</p>
+    </div>
+</footer>
+
+<!-- 引入JavaScript -->
+<script src="main.js"></script>
+</body>
+</html>
